@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #89f7fe, #66a6ff);
+            margin: 0;
+            padding: 20px;
+        }
+
+        fieldset {
+            width: 40%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #444;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            font-size: 18px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0047b3;
+        }
+
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px gray;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #444;
+        }
+
+        th {
+            background: #0047b3;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <fieldset>
+        <legend><b>Student Form</b></legend>
+
+        Name:
+        <input type="text" id="d1"><br><br>
+
+        Age:
+        <input type="number" id="d2"><br><br>
+
+        Subject:
+        <input type="text" id="d3"><br><br>
+
+        Marks:
+        <input type="number" id="d4"><br><br>
+
+        DOB:
+        <input type="date" id="d5"><br><br>
+
+        Mobile:
+        <input type="text" id="d6"><br><br>
+
+        <button onclick="sub()">Submit</button>
+    </fieldset>
+
+    <h1 style="text-align: center;">Result</h1>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>DOB</th>
+            <th>Mobile</th>
+        </tr>
+        <tr>
+            <td id="res1">-</td>
+            <td id="res2">-</td>
+            <td id="res3">-</td>
+            <td id="res4">-</td>
+            <td id="res5">-</td>
+            <td id="res6">-</td>
+        </tr>
+        <tr>
+            <td id="r1">-</td>
+            <td id="r2">-</td>
+            <td id="r3">-</td>
+            <td id="r4">-</td>
+            <td id="r5">-</td>
+            <td id="r6">-</td>
+        </tr>
+    </table>
+
+    <script>
+        function sub() {
+            let student = {
+                name_key: document.getElementById("d1").value,
+                Age: document.getElementById("d2").value,
+                Subject: document.getElementById("d3").value,
+                Marks: document.getElementById("d4").value,
+                DOB: document.getElementById("d5").value,
+                Mobile: document.getElementById("d6").value
+            };
+
+            localStorage.setItem("alldata", JSON.stringify(student));
+
+            document.getElementById("res1").innerHTML = student.name_key;
+            document.getElementById("res2").innerHTML = student.Age;
+            document.getElementById("res3").innerHTML = student.Subject;
+            document.getElementById("res4").innerHTML = student.Marks;
+            document.getElementById("res5").innerHTML = student.DOB;
+            document.getElementById("res6").innerHTML = student.Mobile;
+
+            document.getElementById("r1").innerHTML = typeof(student.name_key);
+            document.getElementById("r2").innerHTML = typeof(Number(student.Age));
+            document.getElementById("r3").innerHTML = typeof(student.Subject);
+            document.getElementById("r4").innerHTML = typeof(Number(student.Marks));
+            document.getElementById("r5").innerHTML = typeof(student.DOB);
+            document.getElementById("r6").innerHTML = typeof(Number(student.Mobile));
+        }
+    </script>
+
+</body>
+</html>
